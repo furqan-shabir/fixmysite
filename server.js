@@ -195,6 +195,16 @@ const server = http.createServer((req, res) => {
     });
     return;
   }
+  if (req.method === 'GET' && url.pathname.startsWith('/portfolio/')) {
+    const file = path.basename(url.pathname);
+    if (!/^[a-z0-9-]+\.jpg$/.test(file)) return sendJson(res, 404, { error: 'Not found' });
+    fs.readFile(path.join(__dirname, 'public', 'portfolio', file), (err, data) => {
+      if (err) return sendJson(res, 404, { error: 'Not found' });
+      res.writeHead(200, { 'Content-Type': 'image/jpeg', 'Cache-Control': 'public, max-age=86400' });
+      res.end(data);
+    });
+    return;
+  }
   if (req.method === 'GET' && url.pathname === '/robots.txt') {
     res.writeHead(200, { 'Content-Type': 'text/plain' });
     return res.end('User-agent: *\nAllow: /\n');
