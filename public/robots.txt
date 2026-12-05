@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://fixmysite-zeta.vercel.app/sitemap.xml
