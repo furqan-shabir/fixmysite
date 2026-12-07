@@ -29,3 +29,5 @@ Notes: Render's free tier sleeps after inactivity, so the first visit after a br
 
 - Real: the audit tool (`/api/audit` fetches and checks the submitted website server-side).
 - Preview only: login/signup, admin panel and subscription/payment are front-end placeholders from the design preview — there is no user database or payment gateway yet.
+
+<!-- redeploy for Web Analytics -->
